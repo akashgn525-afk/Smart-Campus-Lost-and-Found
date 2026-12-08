@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind - Lost and Found System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #050b1f;
+            color: white;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #101b3d;
+        }
+
+        .navbar h2 {
+            font-size: 27px;
+        }
+
+        .navbar span {
+            color: #4f8cff;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #101b3d, #24104f);
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #4f8cff;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #d1d5db;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* Services */
+        .services {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #b5bfd4;
+            margin-bottom: 35px;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: #101b3d;
+            border: 1px solid #263c68;
+            border-radius: 15px;
+            padding: 35px 25px;
+        }
+
+        .card h3 {
+            color: #60a5fa;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Buttons */
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-top: 14px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #4f8cff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #101b3d;
+            color: #aab6cc;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Campus<span>Find.</span></h2>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to <span>CampusFind</span></h1>
+
+        <p>
+            A Smart Campus Lost and Found System.
+            Report lost belongings, submit found items,
+            and help students reconnect with their belongings
+            easily and quickly.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+
+        <h2>What Would You Like To Do?</h2>
+
+        <p class="subtitle">
+            Choose an option to continue.
+        </p>
+
+        <div class="service-container">
+
+            <!-- Lost Item Card -->
+            <div class="card">
+
+                <h3>I Lost Something</h3>
+
+                <p>
+                    Lost something on campus?
+                    Report your item and check the lost items list.
+                </p>
+
+                <a href="/lost-item.html" class="action-btn">
+                    Report Lost Item
+                </a>
+
+                <a href="/view-lost-items.html" class="action-btn">
+                    View Lost Items
+                </a>
+
+            </div>
+
+            <!-- Found Item Card -->
+            <div class="card">
+
+                <h3>I Found Something</h3>
+
+                <p>
+                    Found something on campus?
+                    Report it and help its owner find it.
+                </p>
+
+                <a href="/found-item.html" class="action-btn">
+                    Report Found Item
+                </a>
+
+                <a href="/view-found-items.html" class="action-btn">
+                    View Found Items
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CampusFind | Smart Campus Lost and Found System</p>
+        <p>Connecting people with their lost belongings.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Found Items | CampusFind</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #050b1f;
+            color: white;
+        }
+
+        nav {
+            padding: 20px 8%;
+            background: #101b3d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 span {
+            color: #4f8cff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 30px 15px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 14px;
+            width: 90%;
+            max-width: 280px;
+            border-radius: 8px;
+            border: 1px solid #4f8cff;
+            background: #101b3d;
+            color: white;
+            font-size: 15px;
+        }
+
+        .items-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px 8% 50px;
+        }
+
+        .item-card {
+            background: #101b3d;
+            border: 1px solid #4f8cff;
+            border-radius: 12px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-card h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .item-card p {
+            margin: 10px 0;
+            color: #d1d5db;
+        }
+
+        .status {
+            color: #4ade80 !important;
+            font-weight: bold;
+        }
+
+        .returned {
+            color: #facc15 !important;
+        }
+
+        .return-btn {
+            margin-top: 15px;
+            padding: 11px 16px;
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .return-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .return-btn:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        .no-items {
+            text-align: center;
+            color: #b5bfd4;
+            grid-column: 1 / -1;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>Campus<span>Find.</span></h2>
+        <a href="/index.html">Home</a>
+    </nav>
+
+    <h1>Reported Found Items</h1>
+
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search found items...">
+
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Documents">Documents</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Books">Books</option>
+            <option value="Others">Others</option>
+        </select>
+    </div>
+
+    <div id="itemsContainer" class="items-container">
+        Loading found items...
+    </div>
+
+    <script>
+        let foundItems = [];
+
+        async function loadFoundItems() {
+            const container = document.getElementById("itemsContainer");
+
+            try {
+                const response = await fetch("/api/found-items/all");
+                const items = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(items.message || "Unable to load items");
+                }
+
+                foundItems = items;
+                filterItems();
+
+            } catch (error) {
+                container.textContent = "Error: " + error.message;
+            }
+        }
+
+        async function markAsReturned(id) {
+            const confirmReturn = confirm(
+                "Are you sure you want to mark this item as Returned?"
+            );
+
+            if (!confirmReturn) return;
+
+            try {
+                const response = await fetch(
+                    `/api/found-items/${id}/status`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            status: "Returned"
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Update failed");
+                }
+
+                alert("Item marked as Returned successfully!");
+
+                await loadFoundItems();
+
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+        function displayItems(items) {
+            const container = document.getElementById("itemsContainer");
+            container.innerHTML = "";
+
+            if (items.length === 0) {
+                container.innerHTML =
+                    '<p class="no-items">No matching found items.</p>';
+                return;
+            }
+
+            items.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "item-card";
+
+                const name = document.createElement("h3");
+                name.textContent = item.item_name;
+
+                const description = document.createElement("p");
+                description.textContent =
+                    "Description: " + item.description;
+
+                const category = document.createElement("p");
+                category.textContent =
+                    "Category: " + (item.category || "Not specified");
+
+                const location = document.createElement("p");
+                location.textContent =
+                    "Found Location: " + item.location;
+
+                const date = document.createElement("p");
+                const parsedDate = new Date(item.found_date);
+                date.textContent = "Found Date: " +
+                    (isNaN(parsedDate) ? item.found_date :
+                        parsedDate.toLocaleDateString("en-IN"));
+
+                const status = document.createElement("p");
+                status.className = "status";
+                status.textContent = "Status: " + item.status;
+
+                card.append(name, description, category, location, date, status);
+
+                if (item.status !== "Returned") {
+                    const button = document.createElement("button");
+                    button.className = "return-btn";
+                    button.textContent = "Mark as Returned";
+
+                    button.addEventListener("click", () => {
+                        markAsReturned(item.found_id);
+                    });
+
+                    card.appendChild(button);
+                } else {
+                    status.classList.add("returned");
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        function filterItems() {
+            const searchValue =
+                document.getElementById("searchInput").value
+                    .toLowerCase().trim();
+
+            const selectedCategory =
+                document.getElementById("categoryFilter").value
+                    .toLowerCase();
+
+            const filteredItems = foundItems.filter(item => {
+                const matchesName =
+                    (item.item_name || "").toLowerCase()
+                        .includes(searchValue);
+
+                const matchesCategory =
+                    !selectedCategory ||
+                    (item.category || "").toLowerCase() === selectedCategory;
+
+                return matchesName && matchesCategory;
+            });
+
+            displayItems(filteredItems);
+        }
+
+        document.getElementById("searchInput")
+            .addEventListener("input", filterItems);
+
+        document.getElementById("categoryFilter")
+            .addEventListener("change", filterItems);
+
+        loadFoundItems();
+    </script>
+
+</body>
+
+</html>

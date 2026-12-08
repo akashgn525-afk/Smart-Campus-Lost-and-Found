@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Lost Item | CampusFind</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #050b1f;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-section {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+
+        .form-section h1 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .form-section p {
+            text-align: center;
+            color: #b5bfd4;
+            margin-bottom: 25px;
+        }
+
+        form {
+            background: #101b3d;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #263c68;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #40547b;
+            background: #050b1f;
+            color: white;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #4f8cff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Campus<span>Find.</span></h2>
+        <a href="/index.html">Home</a>
+    </nav>
+
+    <section class="form-section">
+
+        <h1>Report a Lost Item</h1>
+        <p>Provide the details of your lost belonging.</p>
+
+        <form id="lostForm">
+
+            <label>Item Name</label>
+            <input type="text" id="item_name" placeholder="e.g. Black Wallet" required>
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Describe your item..." required></textarea>
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Documents">Documents</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Books">Books</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <label>Lost Location</label>
+            <input type="text" id="location" placeholder="e.g. College Library" required>
+
+            <label>Lost Date</label>
+            <input type="date" id="lost_date" required>
+
+            <button type="submit">Submit Lost Report</button>
+
+        </form>
+
+    </section>
+
+    <script src="/lost.js"></script>
+
+</body>
+
+</html>

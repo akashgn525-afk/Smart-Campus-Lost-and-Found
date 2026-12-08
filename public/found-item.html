@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item | CampusFind</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #050b1f;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-section {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+
+        .form-section h1,
+        .form-section p {
+            text-align: center;
+        }
+
+        .form-section p {
+            color: #b5bfd4;
+            margin: 15px 0 25px;
+        }
+
+        form {
+            background: #101b3d;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #263c68;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #40547b;
+            background: #050b1f;
+            color: white;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Campus<span>Find.</span></h2>
+        <a href="/index.html">Home</a>
+    </nav>
+
+    <section class="form-section">
+
+        <h1>Report a Found Item</h1>
+        <p>Help someone find their lost belongings.</p>
+
+        <form id="lostForm">
+
+            <label>Item Name</label>
+            <input type="text" id="item_name" placeholder="e.g. Blue Water Bottle" required>
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Describe the item..." required></textarea>
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Documents">Documents</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Books">Books</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <label>Found Location</label>
+            <input type="text" id="location" placeholder="e.g. College Library" required>
+
+            <label>Found Date</label>
+            <input type="date" id="found_date" required>
+
+            <button type="submit">Submit Found Report</button>
+
+        </form>
+
+    </section>
+
+    <script src="/found.js"></script>
+
+</body>
+
+</html>
